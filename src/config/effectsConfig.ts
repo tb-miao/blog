@@ -4,10 +4,10 @@ import type { SakuraConfig } from "../types/config";
 
 export const sakuraConfig: SakuraConfig = {
 	// 是否启用樱花特效
-	enable: false,
+	enable: true,
 
 	// 是否允许用户在设置中切换
-	switchable: false,
+	switchable: true,
 
 	// 樱花数量
 	sakuraNum: 21,
