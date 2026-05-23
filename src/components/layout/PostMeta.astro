@@ -175,9 +175,8 @@ const path = customPath || (id ? `/posts/${id}/` : "");
                     </div>
         )
     }
-    <!-- Umami 访问量统计（首页不显示） -->
+    <!-- Umami 访问量统计 -->
     {
-        !isHome &&
         siteConfig.analytics?.umamiAnalytics &&
         commentConfig.umami?.visitorCount &&
         id && (

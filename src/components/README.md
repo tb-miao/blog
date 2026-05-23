@@ -126,6 +126,7 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 
 - `GoogleAnalytics.astro` - Google Analytics
 - `MicrosoftClarity.astro` - Microsoft Clarity
+- `UmamiPageViews.astro` - Umami 页面浏览量统计
 
 ### 🔧 misc/ - 杂项工具组件
 

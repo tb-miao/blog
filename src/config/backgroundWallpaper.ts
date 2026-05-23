@@ -8,7 +8,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 推荐只选择自己喜欢的模式并关闭切换功能
 	switchable: true,
 	// 是否允许用户通过控制面板切换玻璃态模式（全局透明模式）
-	glassModeSwitchable: true,
+	glassModeSwitchable: false,
 	// 玻璃态模式默认是否启用
 	glassModeDefault: true,
 	/**
