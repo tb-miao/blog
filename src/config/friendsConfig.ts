@@ -185,6 +185,15 @@ export const friendsConfig: FriendLink[] = [
 		weight: 1,
 		enabled: true,
 	},
+	{
+		title: "Sigrika - 善良耙耙柑",
+		imgurl: "https://upload.codexing.top/Blogs/Sigrika/avatar.jpg",
+		desc: "嘻嘻",
+		siteurl: "https://qwq.sigrika.cc/",
+		tags: ["Blog"],
+		weight: 1,
+		enabled: true,
+	}
 ];
 
 // 获取启用的友链并进行排序
