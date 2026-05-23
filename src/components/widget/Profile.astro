@@ -280,11 +280,11 @@ let isLoaded = false;
 
 function loadUmamiStats() {
     if (isLoaded) {
-        console.log('[UmamiStats] 统计数据已加载，跳过自动加载');
+        console.log('UmamiStats already loaded, skip auto load');
         return;
     }
     
-    console.log('[UmamiStats] 开始加载统计数据...');
+    console.log('UmamiStats loading stats...');
     fetchUmamiStats().then(() => {
         isLoaded = true;
     });
@@ -292,11 +292,11 @@ function loadUmamiStats() {
 
 function refreshUmamiStats() {
     if (isLoading) {
-        console.log('[UmamiStats] 正在加载中，请稍后...');
+        console.log('UmamiStats loadings...');
         return;
     }
     
-    console.log('[UmamiStats] 手动刷新统计数据...');
+    console.log('UmamiStats refreshing stats...');
     isLoading = true;
     const refreshBtn = document.getElementById('umami-refresh') as HTMLButtonElement;
     if (refreshBtn) {
@@ -311,12 +311,12 @@ function refreshUmamiStats() {
             refreshBtn.classList.remove('animate-spin');
             refreshBtn.disabled = false;
         }
-        console.log('[UmamiStats] 刷新完成');
+        console.log('UmamiStats refreshed stats: success');
     });
 }
 
 window.addEventListener('load', () => {
-    console.log('[UmamiStats] 页面加载完成，准备加载统计');
+    console.log('UmamiStats page loaded, start loading stats...');
     setTimeout(loadUmamiStats, 100);
 });
 

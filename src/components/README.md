@@ -61,6 +61,9 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `ClientPagination.astro` - 客户端分页（JavaScript 控制）
 - `Pagination.astro` - 静态路由分页（Astro 原生）
 
+**Cookie 同意组件**
+- `CookieConsent.astro` - Cookie 同意组件
+
 ### 🧩 widget/ - 小部件
 
 侧边栏中使用的各种功能小部件。

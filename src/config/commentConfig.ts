@@ -10,7 +10,7 @@ export const commentConfig: CommentConfig = {
 		// 设置 Twikoo 评论系统语言
 		lang: "zh-CN",
 		// 是否启用文章访问量统计功能
-		visitorCount: true,
+		visitorCount: false,
 	},
 
 	//waline评论系统配置
@@ -34,12 +34,18 @@ export const commentConfig: CommentConfig = {
 		visitorCount: true,
 	},
 
-	// artalk评论系统配置
+	// artalk 评论系统配置
 	artalk: {
-		// artalk后端程序 API 地址
+		// artalk 后端程序 API 地址
 		server: "https://artalk.example.com/",
 		// 设置 Artalk 语言
 		locale: "zh-CN",
+		// 是否启用文章访问量统计功能
+		visitorCount: true,
+	},
+
+	// umami 统计配置
+	umami: {
 		// 是否启用文章访问量统计功能
 		visitorCount: true,
 	},

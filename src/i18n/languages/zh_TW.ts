@@ -212,6 +212,12 @@ export const zh_TW: Translation = {
 	[Key.wallpaperOverlayMode]: "全屏透明",
 	[Key.wallpaperNoneMode]: "純色背景",
 
+
+	// 玻璃模式
+	[Key.glassMode]: "玻璃模式",
+	[Key.glassModeEnabled]: "有効",
+	[Key.glassModeDisabled]: "無効",
+
 	// 壁紙設置
 	[Key.wallpaperSettings]: "壁紙設置",
 	[Key.wallpaperTitle]: "首頁壁紙標題",
@@ -321,4 +327,15 @@ export const zh_TW: Translation = {
 	[Key.commitsFailed]: "加載提交記錄失敗",
 	[Key.commitsViewOnGitHub]: "在 GitHub 上查看",
 
+	// Cookie 同意
+	[Key.cookieTitle]: "Cookie 提示",
+	[Key.cookieDescription]:
+		"本站使用 Cookie 及第三方服務（Google Analytics、AdSense、Microsoft Clarity）改善瀏覽體驗。Umami 統計不使用 Cookie，始終運行。",
+	[Key.cookieUmamiNote]:
+		"即使您拒絕 Cookie，Umami 統計也會繼續工作，因為它不使用 Cookie。",
+	[Key.cookiePrivacy]: "隱私政策",
+	[Key.cookiePrivacyLink]: "/privacy/",
+	[Key.cookieAccept]: "同意 Yes",
+	[Key.cookieDecline]: "拒絕 No",
+	[Key.cookieRemember]: "始終記住 Always",
 };

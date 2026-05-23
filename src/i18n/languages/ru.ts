@@ -219,6 +219,11 @@ export const ru: Translation = {
 	[Key.wallpaperOverlayMode]: "Прозрачный",
 	[Key.wallpaperNoneMode]: "Однотонный фон",
 
+	// Режим стекла
+	[Key.glassMode]: "Режим стекла",
+	[Key.glassModeEnabled]: "Включено",
+	[Key.glassModeDisabled]: "Выключено",
+
 	// Настройки обоев
 	[Key.wallpaperSettings]: "Настройки обоев",
 	[Key.wallpaperTitle]: "Заголовок главных обоев",
@@ -331,4 +336,16 @@ export const ru: Translation = {
 	[Key.commitsLoading]: "Загрузка коммитов...",
 	[Key.commitsFailed]: "Не удалось загрузить коммиты",
 	[Key.commitsViewOnGitHub]: "Посмотреть на GitHub",
+
+	// Cookie Consent
+	[Key.cookieTitle]: "Уведомление о Cookie",
+	[Key.cookieDescription]:
+		"Этот сайт использует cookie и сторонние сервисы (Google Analytics, AdSense、Microsoft Clarity) для улучшения опыта просмотра. Umami аналитика не использует cookie и всегда активна.",
+	[Key.cookieUmamiNote]:
+		"Даже если вы откажетесь от cookie, Umami аналитика продолжит работать, потому что она не использует cookie.",
+	[Key.cookiePrivacy]: "Политика конфиденциальности",
+	[Key.cookiePrivacyLink]: "/privacy/",
+	[Key.cookieAccept]: "Да",
+	[Key.cookieDecline]: "Нет",
+	[Key.cookieRemember]: "Всегда",
 };

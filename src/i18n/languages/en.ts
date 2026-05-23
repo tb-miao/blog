@@ -334,4 +334,16 @@ export const en: Translation = {
 	[Key.commitsLoading]: "Loading commits...",
 	[Key.commitsFailed]: "Failed to load commits",
 	[Key.commitsViewOnGitHub]: "View on GitHub",
+
+	// Cookie Consent
+	[Key.cookieTitle]: "Cookie Notice",
+	[Key.cookieDescription]:
+		"This site uses cookies and third-party services (Google Analytics, AdSense, Microsoft Clarity) to improve browsing experience. Umami analytics is cookie-free and always active.",
+	[Key.cookieUmamiNote]:
+		"Even if you decline cookies, Umami analytics will continue to work because it doesn't use cookies.",
+	[Key.cookiePrivacy]: "Privacy Policy",
+	[Key.cookiePrivacyLink]: "/privacy/",
+	[Key.cookieAccept]: "Yes",
+	[Key.cookieDecline]: "No",
+	[Key.cookieRemember]: "Always",
 };

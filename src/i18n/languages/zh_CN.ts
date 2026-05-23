@@ -323,4 +323,16 @@ export const zh_CN: Translation = {
 	[Key.commitsLoading]: "正在加载提交记录...",
 	[Key.commitsFailed]: "加载提交记录失败",
 	[Key.commitsViewOnGitHub]: "在 GitHub 上查看",
+
+	// Cookie 同意
+	[Key.cookieTitle]: "Cookie 提示",
+	[Key.cookieDescription]:
+		"本站使用 Cookie 及第三方服务（Google Analytics、AdSense、Microsoft Clarity）改善浏览体验。Umami 统计不使用 Cookie，始终运行。",
+	[Key.cookieUmamiNote]:
+		"即使您拒绝 Cookie，Umami 统计也会继续工作，因为它不使用 Cookie。",
+	[Key.cookiePrivacy]: "隐私政策",
+	[Key.cookiePrivacyLink]: "/privacy/",
+	[Key.cookieAccept]: "同意 Yes",
+	[Key.cookieDecline]: "拒绝 No",
+	[Key.cookieRemember]: "始终记住 Always",
 };

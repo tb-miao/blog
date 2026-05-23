@@ -217,6 +217,11 @@ export const ja: Translation = {
 	[Key.wallpaperOverlayMode]: "透明",
 	[Key.wallpaperNoneMode]: "単色背景",
 
+	// 玻璃モード
+	[Key.glassMode]: "玻璃モード",
+	[Key.glassModeEnabled]: "有効",
+	[Key.glassModeDisabled]: "無効",
+
 	// 壁紙設定
 	[Key.wallpaperSettings]: "壁紙設定",
 	[Key.wallpaperTitle]: "ホーム壁紙タイトル",
@@ -328,4 +333,16 @@ export const ja: Translation = {
 	[Key.commitsLoading]: "コミットを読み込んでいます...",
 	[Key.commitsFailed]: "コミットの読み込みに失敗しました",
 	[Key.commitsViewOnGitHub]: "GitHub で表示",
+
+	// Cookie 同意
+	[Key.cookieTitle]: "Cookie の通知",
+	[Key.cookieDescription]:
+		"当サイトは、閲覧体験を向上させるために Cookie および第三者サービス（Google Analytics、AdSense、Microsoft Clarity）を使用しています。Umami アナリティクスは Cookie を使用せず、常に動作しています。",
+	[Key.cookieUmamiNote]:
+		"Cookie を拒否しても、Umami アナリティクスは Cookie を使用しないため、引き続き動作します。",
+	[Key.cookiePrivacy]: "プライバシーポリシー",
+	[Key.cookiePrivacyLink]: "/privacy/",
+	[Key.cookieAccept]: "同意する",
+	[Key.cookieDecline]: "拒否する",
+	[Key.cookieRemember]: "常に記憶する",
 };

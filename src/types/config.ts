@@ -255,6 +255,10 @@ export type CommentConfig = {
 		// 是否统计访问量，true 启用访问量，false 关闭
 		visitorCount?: boolean;
 	};
+	umami?: {
+		// 是否启用文章访问量统计功能
+		visitorCount?: boolean;
+	};
 	giscus?: {
 		repo: string;
 		repoId: string;

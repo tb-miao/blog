@@ -319,6 +319,16 @@ enum I18nKey {
 	commitsLoading = "commitsLoading",
 	commitsFailed = "commitsFailed",
 	commitsViewOnGitHub = "commitsViewOnGitHub",
+
+	// Cookie 同意
+	cookieTitle = "cookieTitle",
+	cookieDescription = "cookieDescription",
+	cookieUmamiNote = "cookieUmamiNote",
+	cookiePrivacy = "cookiePrivacy",
+	cookiePrivacyLink = "cookiePrivacyLink",
+	cookieAccept = "cookieAccept",
+	cookieDecline = "cookieDecline",
+	cookieRemember = "cookieRemember",
 }
 
 export default I18nKey;

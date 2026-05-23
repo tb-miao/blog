@@ -1,0 +1,278 @@
+---
+import { i18n } from "@/i18n/translation";
+import Key from "@/i18n/i18nKey";
+
+---
+
+<div
+	id="cookie-consent-banner"
+	class="hidden"
+>
+	<div class="cc-title">
+		🍪 {i18n(Key.cookieTitle)}
+	</div>
+	<div class="cc-desc">
+		{i18n(Key.cookieDescription)}
+		{i18n(Key.cookiePrivacyLink) !== Key.cookiePrivacyLink && (
+			<a
+				href={i18n(Key.cookiePrivacyLink)}
+				rel="noopener noreferrer"
+			>
+				{i18n(Key.cookiePrivacy)}
+			</a>
+		)}
+	</div>
+	<div class="cc-actions">
+		<label class="cc-always">
+			<input
+				type="checkbox"
+				id="cookie-remember"
+			/>
+			{i18n(Key.cookieRemember)}
+		</label>
+		<button
+			id="cookie-decline"
+			class="cc-btn cc-btn-no"
+		>
+			{i18n(Key.cookieDecline)}
+		</button>
+		<button
+			id="cookie-accept"
+			class="cc-btn cc-btn-yes"
+		>
+			{i18n(Key.cookieAccept)}
+		</button>
+	</div>
+</div>
+
+<style>
+	#cookie-consent-banner {
+		position: fixed;
+		bottom: 1.5rem;
+		right: 1.5rem;
+		z-index: 9999;
+		width: 340px;
+		max-width: calc(100vw - 2rem);
+		background: var(--card-bg, rgba(35, 38, 48, 0.95));
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 16px;
+		padding: 20px;
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+		transform-origin: bottom right;
+		transform: scale(0);
+		opacity: 0;
+		transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+	}
+	
+	#cookie-consent-banner.cc-show {
+		transform: scale(1);
+		opacity: 1;
+	}
+	
+	#cookie-consent-banner.cc-hide {
+		animation: cc-shrink 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+	}
+	
+	@keyframes cc-shrink {
+		0% {
+			transform: scale(1);
+			opacity: 1;
+		}
+		30% {
+			transform: scale(1.04);
+			opacity: 1;
+		}
+		100% {
+			transform: scale(0);
+			opacity: 0;
+		}
+	}
+	
+	.cc-title {
+		font-size: 15px;
+		font-weight: 700;
+		color: var(--text-color, #f3259d);
+		margin-bottom: 10px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	
+	.cc-desc {
+		font-size: 12px;
+		line-height: 1.6;
+		color: var(--text-color, #f164b6);
+		opacity: 0.85;
+		margin-bottom: 14px;
+	}
+	
+	.cc-desc a {
+		color: var(--primary, #f1a0d0);
+		text-decoration: underline;
+	}
+	
+	.cc-actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	
+	.cc-always {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 11px;
+		color: var(--text-color, rgb(231, 48, 207));
+		cursor: pointer;
+		user-select: none;
+		margin-right: auto;
+	}
+	
+	.cc-always input {
+		accent-color: var(--primary, #f118b0);
+		cursor: pointer;
+	}
+	
+	.cc-btn {
+		padding: 6px 16px;
+		border-radius: 8px;
+		font-size: 12px;
+		cursor: pointer;
+		font-weight: 600;
+		border: none;
+		transition: opacity 0.2s;
+	}
+	
+	.cc-btn:hover {
+		opacity: 0.85;
+	}
+	
+	.cc-btn-no {
+		background: transparent;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		color: var(--text-color, #ccc);
+	}
+	
+	.cc-btn-yes {
+		background: var(--primary, #a78bfa);
+		color: #fff;
+	}
+	
+	@media (max-width: 768px) {
+		#cookie-consent-banner {
+			bottom: 1rem;
+			right: 1rem;
+			left: 1rem;
+			width: auto;
+			max-width: none;
+		}
+		
+		.cc-actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		
+		.cc-always {
+			margin-right: 0;
+			justify-content: center;
+			padding: 4px 0;
+		}
+		
+		.cc-btn {
+			width: 100%;
+			text-align: center;
+		}
+	}
+</style>
+
+<script>
+	const COOKIE_CONSENT_KEY = 'cookie-consent-status';
+	const COOKIE_REMEMBER_KEY = 'cookie-consent-remember';
+	const DELAY_MS = 1000;
+
+	function shouldShowCookieConsent() {
+		const status = localStorage.getItem(COOKIE_CONSENT_KEY);
+		return !status;
+	}
+
+	function saveCookieConsent(status: 'accepted' | 'declined', remember: boolean) {
+		if (remember) {
+			localStorage.setItem(COOKIE_CONSENT_KEY, status);
+			localStorage.setItem(COOKIE_REMEMBER_KEY, 'true');
+		} else {
+			sessionStorage.setItem(COOKIE_CONSENT_KEY, status);
+			sessionStorage.setItem(COOKIE_REMEMBER_KEY, 'false');
+		}
+		
+		// 通知其他组件 Cookie 状态已更新
+		window.dispatchEvent(new CustomEvent('cookie-consent-updated', {
+			detail: { status, remember }
+		}));
+	}
+
+	function hideCookieConsent() {
+		const consent = document.getElementById('cookie-consent-banner');
+		if (consent) {
+			consent.classList.add('cc-hide');
+			consent.classList.remove('cc-show');
+			setTimeout(() => {
+				consent.classList.add('hidden');
+			}, 800);
+		}
+	}
+
+	function showCookieConsent() {
+		const consent = document.getElementById('cookie-consent-banner');
+		if (consent) {
+			consent.classList.remove('hidden');
+			// 强制重绘以触发动画
+			consent.offsetHeight;
+			consent.classList.add('cc-show');
+		}
+	}
+
+	function initCookieConsent() {
+		if (!shouldShowCookieConsent()) {
+			return;
+		}
+
+		setTimeout(() => {
+			showCookieConsent();
+		}, DELAY_MS);
+
+		const acceptBtn = document.getElementById('cookie-accept');
+		const declineBtn = document.getElementById('cookie-decline');
+		const rememberCheckbox = document.getElementById('cookie-remember') as HTMLInputElement;
+
+		acceptBtn?.addEventListener('click', () => {
+			const remember = rememberCheckbox?.checked || false;
+			saveCookieConsent('accepted', remember);
+			hideCookieConsent();
+			console.log('[CookieConsent] User accepted cookies');
+		});
+
+		declineBtn?.addEventListener('click', () => {
+			const remember = rememberCheckbox?.checked || false;
+			saveCookieConsent('declined', remember);
+			hideCookieConsent();
+			console.log('[CookieConsent] User declined cookies');
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initCookieConsent);
+	} else {
+		initCookieConsent();
+	}
+
+	window.swup?.hooks.on('page:view', () => {
+		if (shouldShowCookieConsent()) {
+			setTimeout(() => {
+				showCookieConsent();
+			}, DELAY_MS);
+		}
+	});
+</script>

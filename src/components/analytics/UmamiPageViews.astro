@@ -1,0 +1,52 @@
+---
+interface Props {
+	path: string;
+}
+
+const { path } = Astro.props;
+---
+
+<span class="text-50 text-sm font-medium umami-pageview-count" data-path={path}>加载中...</span>
+
+<script>
+async function fetchUmamiPageViews() {
+	const elements = document.querySelectorAll('.umami-pageview-count');
+	if (elements.length === 0) return;
+
+	const paths = Array.from(elements).map(el => el.getAttribute('data-path')).filter(Boolean) as string[];
+	if (paths.length === 0) return;
+
+	try {
+		const response = await fetch(`/api/umami-pageviews.json?paths=${encodeURIComponent(paths.join(','))}`);
+		if (!response.ok) {
+			throw new Error('Failed to fetch pageviews');
+		}
+
+		const data = await response.json();
+
+		elements.forEach(el => {
+			const path = el.getAttribute('data-path');
+			if (path && data[path] !== undefined) {
+				el.textContent = data[path].toString();
+			} else {
+				el.textContent = '0';
+			}
+		});
+	} catch (error) {
+		console.error('[UmamiPageViews] Fetch error:', error);
+		elements.forEach(el => {
+			el.textContent = '-';
+		});
+	}
+}
+
+if (document.readyState === 'loading') {
+	document.addEventListener('DOMContentLoaded', fetchUmamiPageViews);
+} else {
+	fetchUmamiPageViews();
+}
+
+if (window.swup) {
+	window.swup.hooks.on('page:view', fetchUmamiPageViews);
+}
+</script>

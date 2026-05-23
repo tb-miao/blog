@@ -8,6 +8,7 @@ import FontManager from "@components/features/FontManager.astro";
 import MusicManager from "@components/features/MusicManager.astro";
 import SakuraEffect from "@components/features/SakuraEffect.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
+import CookieConsent from "@components/common/CookieConsent.astro";
 
 import {
 	backgroundWallpaper,
@@ -587,6 +588,9 @@ const siteLang = lang.replace("_", "-");
 
     <!-- Fancybox Manager -->
     <FancyboxManager />
+
+    <!-- Cookie Consent -->
+    <CookieConsent />
   </body>
 </html>
 
