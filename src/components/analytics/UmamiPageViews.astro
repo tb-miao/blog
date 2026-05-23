@@ -13,16 +13,37 @@ async function fetchUmamiPageViews() {
 	const elements = document.querySelectorAll('.umami-pageview-count');
 	if (elements.length === 0) return;
 
-	const paths = Array.from(elements).map(el => el.getAttribute('data-path')).filter(Boolean) as string[];
-	if (paths.length === 0) return;
+	const paths = Array.from(elements)
+		.map(el => {
+			const p = el.getAttribute('data-path');
+			return p;
+		})
+		.filter((p): p is string => p !== null && p !== '');
+	
+	if (paths.length === 0) {
+		console.warn('[UmamiPageViews] No valid paths found');
+		return;
+	}
+
+
 
 	try {
-		const response = await fetch(`/api/umami-pageviews.json?paths=${encodeURIComponent(paths.join(','))}`);
+		// 使用 POST 请求避免 URL 编码问题
+		const response = await fetch('/api/umami-pageviews.json', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify({ paths }),
+		});
+		
 		if (!response.ok) {
-			throw new Error('Failed to fetch pageviews');
+			const errorText = await response.text();
+			throw new Error(`Failed to fetch pageviews: ${response.status} ${response.statusText} - ${errorText}`);
 		}
 
 		const data = await response.json();
+
 
 		elements.forEach(el => {
 			const path = el.getAttribute('data-path');

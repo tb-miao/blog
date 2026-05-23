@@ -57,13 +57,54 @@ async function initUmamiConfig() {
 
 export const GET: APIRoute = async ({ request }) => {
 	const url = new URL(request.url);
-	const paths = url.searchParams.get("paths");
-
-	if (!paths) {
+	const pathsParam = url.searchParams.get("paths");
+	
+	console.log('[API] GET request received');
+	console.log('[API] Raw paths parameter:', pathsParam);
+	
+	if (!pathsParam) {
 		return new Response(JSON.stringify({ error: "Missing paths parameter" }), {
 			status: 400,
 		});
 	}
+	
+	return fetchPageviews(pathsParam);
+};
+
+export const POST: APIRoute = async ({ request }) => {
+
+	
+	const textBody = await request.text();
+	
+	if (!textBody) {
+		return new Response(JSON.stringify({ error: "Empty request body" }), {
+			status: 400,
+		});
+	}
+	
+	try {
+		const body = JSON.parse(textBody);
+		const paths = body.paths;
+		
+
+		
+		if (!paths || !Array.isArray(paths) || paths.length === 0) {
+			return new Response(JSON.stringify({ error: "Missing or invalid paths array" }), {
+				status: 400,
+			});
+		}
+		
+		return fetchPageviews(paths.join(','));
+	} catch (error) {
+		console.error('[API] POST request parse error:', error);
+		return new Response(JSON.stringify({ error: "Invalid JSON body" }), {
+			status: 400,
+		});
+	}
+};
+
+async function fetchPageviews(pathsParam: string) {
+
 
 	await initUmamiConfig();
 
@@ -74,7 +115,8 @@ export const GET: APIRoute = async ({ request }) => {
 		);
 	}
 
-	const pathList = paths.split(",");
+	const pathList = pathsParam.split(",");
+
 
 	try {
 		const endAt = Date.now();
@@ -100,14 +142,14 @@ export const GET: APIRoute = async ({ request }) => {
 				}
 
 				const data = await response.json();
-				console.log(`Stats for ${path}:`, data);
+
 
 				// 使用过滤后的 pageviews
 				const getValue = (field: any) =>
 					typeof field === "object" ? field?.value || 0 : field || 0;
 				const pageviews = getValue(data.pageviews);
 
-				console.log("Pageviews for", path, "=", pageviews);
+				console.log("Umami local API : Pageviews for", path, "=", pageviews);
 
 				return { path, value: pageviews };
 			} catch (error) {
