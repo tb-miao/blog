@@ -403,7 +403,6 @@ export type CoverImageConfig = {
 export type WidgetComponentType =
 	| "profile"
 	| "announcement"
-	| "umamiStats"
 	| "categories"
 	| "tags"
 	| "sidebarToc"
@@ -541,6 +540,8 @@ export type Live2DModelConfig = {
 export type BackgroundWallpaperConfig = {
 	mode: "banner" | "fullscreen" | "overlay" | "none"; // 壁纸模式：banner横幅模式、fullscreen全屏壁纸、overlay全屏透明覆盖模式或none纯色背景
 	switchable?: boolean; // 是否允许用户通过导航栏切换壁纸模式，默认true
+	glassModeDefault?: boolean; // 是否开启毛玻璃模糊效果，默认false
+	glassModeSwitchable?: boolean; // 是否允许用户通过控制面板切换毛玻璃模糊效果，默认true
 	src:
 		| string
 		| string[]

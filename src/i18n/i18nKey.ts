@@ -208,6 +208,11 @@ enum I18nKey {
 	wallpaperOverlayMode = "wallpaperOverlayMode",
 	wallpaperNoneMode = "wallpaperNoneMode",
 
+	// 玻璃态模式
+	glassMode = "glassMode",
+	glassModeEnabled = "glassModeEnabled",
+	glassModeDisabled = "glassModeDisabled",
+
 	// 壁纸设置
 	wallpaperSettings = "wallpaperSettings",
 	wallpaperTitle = "wallpaperTitle",

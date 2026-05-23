@@ -1,6 +1,4 @@
 
-<img src="./docs/images/1131.png" width = "350" height = "500" alt="Firefly" align=right />
-
 <div align="center">
 
 # 魔改版Astro Firefly博客。
@@ -10,12 +8,6 @@
 ![pnpm >= 9](https://img.shields.io/badge/pnpm-%3E%3D9-blue)
 ![Astro](https://img.shields.io/badge/Astro-6.3.1-orange)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-blue)
->
-> [![Stars](https://img.shields.io/github/stars/CuteLeaf/Firefly?style=social)](https://github.com/CuteLeaf/Firefly/stargazers)
-[![Forks](https://img.shields.io/github/forks/CuteLeaf/Firefly?style=social)](https://github.com/CuteLeaf/Firefly/network/members)
-[![Issues](https://img.shields.io/github/issues/CuteLeaf/Firefly)](https://github.com/CuteLeaf/Firefly/issues)
-> 
-
 
 </div>
 
@@ -25,7 +17,7 @@
 - 使用Git推送仓库前请先运行`pnpm check`。
 - 使用 Firefly@`6.10.3` 版本。
 - Git commits：
-- `tags:[]` 语法用于添加标签，例如 `tags:[v1.2.0]` 会显示标签 `v1.2.0`。
+> `tags:[]` 语法用于添加标签，例如 `tags:[v1.2.0]` 会显示标签 `v1.2.0`。
 
 ## Trae AI 推荐：
 1. 前端样式：Kimi-K2.5
@@ -34,9 +26,8 @@
 
 
 🚀 快速指南：
-[**🖥️在线预览**](https://firefly.cuteleaf.cn/) /
-[**📝使用文档**](https://docs-firefly.cuteleaf.cn/) /
-[**🍀我的博客**](https://blog.cuteleaf.cn) 
+[**🖥️在线预览**](https://tbmiao.dpdns.org/) /
+[**📝官方使用文档**](https://docs-firefly.cuteleaf.cn/) /
 
 ⚡ 静态站点生成: 基于Astro的超快加载速度和SEO优化
 
@@ -45,9 +36,6 @@
 📱 移动友好: 完美的响应式体验，移动端专项优化
 
 🔧 高度可配置: 大部分功能模块均可通过配置文件自定义
-
-<img alt="firefly" src="./docs/images/1.webp" />
-<img alt="Lighthouse" src="./docs/images/Lighthouse.png" />
 
 ## 📖 配置说明
 

@@ -1280,3 +1280,65 @@ export function applyBannerCarouselEnabledToDocument(enabled: boolean): void {
 		String(enabled),
 	);
 }
+
+// ===== 全局透明模式（玻璃态模式）相关函数 =====
+const GLASS_MODE_KEY = "enableGlassMode";
+
+export function getDefaultGlassMode(): boolean {
+	return backgroundWallpaper.glassModeDefault ?? false;
+}
+
+export function getStoredGlassMode(): boolean {
+	if (
+		typeof localStorage === "undefined" ||
+		typeof localStorage.getItem !== "function"
+	) {
+		return getDefaultGlassMode();
+	}
+	
+	const isSwitchable = backgroundWallpaper.glassModeSwitchable ?? true;
+	if (!isSwitchable) {
+		localStorage.removeItem(GLASS_MODE_KEY);
+		return getDefaultGlassMode();
+	}
+	
+	const stored = localStorage.getItem(GLASS_MODE_KEY);
+	return stored !== null ? stored === "true" : getDefaultGlassMode();
+}
+
+export function setGlassMode(enabled: boolean): void {
+	if (
+		typeof localStorage === "undefined" ||
+		typeof localStorage.setItem !== "function"
+	) {
+		return;
+	}
+	localStorage.setItem(GLASS_MODE_KEY, String(enabled));
+	applyGlassModeToDocument(enabled);
+	if (typeof window !== "undefined") {
+		window.dispatchEvent(
+			new CustomEvent("glassModeChange", {
+				detail: { enabled },
+			}),
+		);
+	}
+}
+
+export function applyGlassModeToDocument(enabled: boolean): void {
+	if (typeof document === "undefined") {
+		return;
+	}
+	if (enabled) {
+		document.body.classList.add("enable-glass-mode");
+	} else {
+		document.body.classList.remove("enable-glass-mode");
+	}
+}
+
+export function initGlassMode(): void {
+	if (typeof window === "undefined") {
+		return;
+	}
+	const enabled = getStoredGlassMode();
+	applyGlassModeToDocument(enabled);
+}

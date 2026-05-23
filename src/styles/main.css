@@ -256,6 +256,60 @@ html {
     .wallpaper-transparent .btn-card {
         background-color: var(--card-bg-transparent) !important;
     }
+
+    /* 全局玻璃态模式 */
+    body.enable-glass-mode {
+        --card-bg: var(--card-bg-glass);
+        --float-panel-bg: var(--float-panel-bg-glass);
+    }
+
+    body.enable-glass-mode .card-base {
+        background-color: var(--card-bg-glass) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    body.enable-glass-mode .card-base-transparent {
+        background-color: var(--card-bg-glass) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    body.enable-glass-mode #navbar > div {
+        background-color: var(--card-bg-glass) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    body.enable-glass-mode .float-panel {
+        background-color: var(--float-panel-bg-glass) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    body.enable-glass-mode .btn-card {
+        background-color: var(--card-bg-glass) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    body.enable-glass-mode .expressive-code .frame {
+        background-color: var(--card-bg-glass) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    body.enable-glass-mode .custom-md .horizontal-scroll-container {
+        background-color: var(--card-bg-glass) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    body.enable-glass-mode .mermaid-diagram-container {
+        background-color: var(--card-bg-glass) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
     
     h1, h2, h3, h4, h5, h6, p, a, span, li, ul, ol, blockquote, code, pre, table, th, td, strong {
         @apply transition-colors duration-150;

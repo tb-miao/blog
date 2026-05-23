@@ -210,6 +210,11 @@ export const zh_CN: Translation = {
 	[Key.wallpaperOverlayMode]: "全屏透明",
 	[Key.wallpaperNoneMode]: "纯色背景",
 
+	// 玻璃态模式
+	[Key.glassMode]: "玻璃态模式",
+	[Key.glassModeEnabled]: "已开启",
+	[Key.glassModeDisabled]: "已关闭",
+
 	// 壁纸设置
 	[Key.wallpaperSettings]: "壁纸设置",
 	[Key.wallpaperTitle]: "首页壁纸标题",

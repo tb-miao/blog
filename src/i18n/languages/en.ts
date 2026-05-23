@@ -218,6 +218,11 @@ export const en: Translation = {
 	[Key.wallpaperOverlayMode]: "Overlay Wallpaper",
 	[Key.wallpaperNoneMode]: "None Wallpaper",
 
+	// Glass Mode
+	[Key.glassMode]: "Glass Mode",
+	[Key.glassModeEnabled]: "Enabled",
+	[Key.glassModeDisabled]: "Disabled",
+
 	// Wallpaper Settings
 	[Key.wallpaperSettings]: "Wallpaper Settings",
 	[Key.wallpaperTitle]: "Home Wallpaper Title",

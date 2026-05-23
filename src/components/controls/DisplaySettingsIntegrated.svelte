@@ -37,6 +37,9 @@ import {
 	setSakuraEnabled,
 	setWallpaperMode,
 	setWavesEnabled,
+	getStoredGlassMode,
+	setGlassMode,
+	getDefaultGlassMode,
 } from "@utils/setting-utils";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
@@ -88,8 +91,11 @@ let overlayBlur = $state(getDefaultOverlayBlur());
 const defaultOverlayBlur = getDefaultOverlayBlur();
 let overlayCardOpacity = $state(getDefaultOverlayCardOpacity());
 const defaultOverlayCardOpacity = getDefaultOverlayCardOpacity();
+let glassModeEnabled = $state(getStoredGlassMode());
+const defaultGlassMode = getDefaultGlassMode();
 
 const isWallpaperSwitchable = backgroundWallpaper.switchable ?? true;
+const isGlassModeSwitchable = backgroundWallpaper.glassModeSwitchable ?? true;
 const allowLayoutSwitch = siteConfig.postListLayout.allowSwitch;
 let effectiveDefaultLayout = $derived(
 	isMobileWidth ? mobileDefaultLayout : defaultLayout,
@@ -216,6 +222,16 @@ function resetHue() {
 function resetWallpaperMode() {
 	wallpaperMode = defaultWallpaperMode;
 	setWallpaperMode(defaultWallpaperMode);
+}
+
+function toggleGlassMode() {
+	glassModeEnabled = !glassModeEnabled;
+	setGlassMode(glassModeEnabled);
+}
+
+function resetGlassMode() {
+	glassModeEnabled = defaultGlassMode;
+	setGlassMode(defaultGlassMode);
 }
 
 function resetLayout() {
@@ -744,6 +760,39 @@ $effect(() => {
                 </button>
             </div>
         </div>
+    {/if}
+
+    <!-- Glass Mode Section -->
+    {#if isGlassModeSwitchable}
+    <div class="mt-2 mb-2">
+        <div class="flex gap-2 font-bold text-lg text-neutral-900 dark:text-neutral-100 transition relative ml-3 mb-2
+            before:w-1 before:h-4 before:rounded-md before:bg-(--primary)
+            before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
+        >
+            {i18n(I18nKey.glassMode)}
+            <button aria-label="Reset to Default" class="btn-regular w-7 h-7 rounded-md active:scale-90"
+                    class:opacity-0={glassModeEnabled === defaultGlassMode} class:pointer-events-none={glassModeEnabled === defaultGlassMode} onclick={resetGlassMode}>
+                <div class="text-(--btn-content)">
+                    <Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.875rem]"></Icon>
+                </div>
+            </button>
+        </div>
+        <button
+            class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
+            class:bg-(--btn-regular-bg-hover)={glassModeEnabled}
+            onclick={toggleGlassMode}
+        >
+            <Icon icon="material-symbols:blur-on" class="text-[1.25rem] shrink-0"></Icon>
+            <span class="text-sm flex-1">{glassModeEnabled ? i18n(I18nKey.glassModeEnabled) : i18n(I18nKey.glassModeDisabled)}</span>
+            <div class="w-10 h-5 rounded-full transition-all duration-200 relative"
+                 class:bg-(--primary)={glassModeEnabled}
+                 class:bg-(--btn-regular-bg-active)={!glassModeEnabled}>
+                <div class="absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
+                     class:left-0.5={!glassModeEnabled}
+                     class:left-5={glassModeEnabled}></div>
+            </div>
+        </button>
+    </div>
     {/if}
 
     <!-- Layout Switch Section -->

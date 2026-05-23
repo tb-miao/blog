@@ -4,9 +4,13 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 壁纸模式："banner" 横幅壁纸，"fullscreen" 全屏壁纸，"overlay" 全屏透明，"none" 纯色背景无壁纸
 	mode: "banner",
 	// 是否允许用户通过导航栏切换壁纸模式
-	// 且同时维护多种壁纸模式过于复杂（已经屎山代码），在切换时有时候可能会出现一些奇怪的过渡效果或者bug
+	// 且同时维护多种壁纸模式过于复杂（已经屎山代码），在切换时有时候可能会出现一些奇怪的过渡效果或者 bug
 	// 推荐只选择自己喜欢的模式并关闭切换功能
 	switchable: true,
+	// 是否允许用户通过控制面板切换玻璃态模式（全局透明模式）
+	glassModeSwitchable: true,
+	// 玻璃态模式默认是否启用
+	glassModeDefault: true,
 	/**
 	 * 背景图片配置
 	 * 图片路径支持三种格式：
