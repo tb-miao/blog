@@ -6,10 +6,8 @@ export const announcementConfig: AnnouncementConfig = {
 
 	// 公告内容
 	content: `
-## 🎉🎉 欢迎来到我的博客喵！本站2周年啦！
----
-- 修复了一些BUG，qwq
----
+## 已弃用
+请转到新博客：[Firefly-blog](https://blog.nachceko.qzz.io)
 `,
 	// 是否允许用户关闭公告
 	closable: false,

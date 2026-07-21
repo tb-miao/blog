@@ -1,7 +1,8 @@
 
 <div align="center">
 
-# 魔改版Astro Firefly博客。
+# （已弃用）魔改版Astro Firefly博客。
+## 请转到新博客：[Firefly-blog](https://blog.nachceko.qzz.io)
 > 一款清新美观的 Astro 静态博客主题模板
 > 
 > ![Node.js >= 22](https://img.shields.io/badge/node.js-%3E%3D22-brightgreen) 
